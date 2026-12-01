@@ -1,0 +1,19 @@
+name: Java React Docker CI-CD
+
+on:
+  push:
+    branches: [docker-cicd, main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and deploy
+        run: docker compose up -d --build
+
+      - name: Check containers
+        run: docker compose ps
